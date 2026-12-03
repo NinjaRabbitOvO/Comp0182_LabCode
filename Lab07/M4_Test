@@ -1,0 +1,19 @@
+python3 -m py_compile exercises/cbs.py
+
+python3 -m unittest tests.test_cbs.ReplanTests -v
+
+TASK2_PLANNER=exercises \
+python3 -m unittest tests.test_cbs.ReplanTests -v
+
+
+mkdir -p results
+
+set -o pipefail
+
+TASK2_PLANNER=exercises \
+python3 -m unittest tests.test_cbs.ReplanTests -v 2>&1 \
+| tee results/M4_local_replanning_test.log
+
+make branches
+
+xdg-open results/independent_branches.html
