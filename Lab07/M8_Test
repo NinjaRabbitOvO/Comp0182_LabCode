@@ -1,0 +1,62 @@
+Terminal A — Simulation
+
+cd ~/group36_ws/Lab8
+
+set -o pipefail
+
+make sim \
+    ROBOTS=config/extension_robots.yaml \
+    GUI=true \
+    CAMERA=false \
+    2>&1 | tee results/m8/logs/02_gazebo_spawn.log
+
+
+
+
+Terminal B — Inspection
+cd ~/group36_ws/Lab8
+
+source /opt/ros/humble/setup.bash
+source .env
+source ros2_ws/install/setup.bash
+
+echo "===== ACTIVE ROS NODES ====="
+
+ros2 node list | sort
+
+echo
+echo "===== ROBOT A TOPICS ====="
+
+ros2 topic list | grep '^/tb_lab8_a/'
+
+echo
+echo "===== ROBOT B TOPICS ====="
+
+ros2 topic list | grep '^/tb_lab8_b/'
+
+echo
+echo "===== GAZEBO SERVICES ====="
+
+ros2 service list | grep -E 'entity|gazebo'
+
+echo
+echo "===== SIMULATION CLOCK ====="
+
+timeout 10s ros2 topic echo /clock --once
+
+
+echo "===== ROBOT A ODOMETRY ====="
+
+timeout 10s ros2 topic echo \
+    /tb_lab8_a/odom --once
+
+echo
+echo "===== ROBOT B ODOMETRY ====="
+
+timeout 10s ros2 topic echo \
+    /tb_lab8_b/odom --once
+
+
+timeout 8s ros2 topic hz /tb_lab8_a/scan
+timeout 8s ros2 topic hz /tb_lab8_b/scan
+
