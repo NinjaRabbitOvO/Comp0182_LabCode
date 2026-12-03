@@ -1,0 +1,33 @@
+python3 -m py_compile \
+    exercises/space_time_astar.py \
+    exercises/conflicts.py \
+    exercises/cbs.py
+
+
+TEST_CLEARANCE=1 make check PART=cbs
+
+
+TEST_CLEARANCE=1 TASK2_PLANNER=exercises \
+python3 -m unittest tests.test_cbs -v
+
+TEST_CLEARANCE=1 make check
+
+
+mkdir -p results
+
+set -o pipefail
+
+TEST_CLEARANCE=1 TASK2_PLANNER=exercises \
+python3 -m unittest discover \
+    -s tests \
+    -t . \
+    -v 2>&1 \
+| tee results/M5_full_regression_test.log
+
+make plan
+
+ls -lh results/
+
+xdg-open results/schedule.html
+
+python3 -m json.tool results/schedule.json
