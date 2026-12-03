@@ -1,6 +1,8 @@
 pwd
 ls
 
+TEST_CLEARANCE=1 make check PART=detect
+
 python3 -m py_compile exercises/space_time_astar.py
 
 make check PART=space_time
