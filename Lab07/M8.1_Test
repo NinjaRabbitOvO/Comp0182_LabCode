@@ -1,0 +1,35 @@
+打开 Terminal A，执行：
+cd ~/group36_ws/Lab8
+
+source /opt/ros/humble/setup.bash
+source .env
+source ros2_ws/install/setup.bash
+
+cd ~/group36_ws/Lab8
+
+make sim ROBOTS=config/extension_robots.yaml
+
+
+检查 ROS 环境
+echo "===== ROS ENVIRONMENT ====="
+
+echo "ROS_DISTRO=$ROS_DISTRO"
+echo "ROS_DOMAIN_ID=$ROS_DOMAIN_ID"
+echo "ROS_LOCALHOST_ONLY=$ROS_LOCALHOST_ONLY"
+echo "USE_SIM_TIME=$USE_SIM_TIME"
+
+echo
+echo "===== ACTIVE ROS NODES ====="
+
+ros2 node list
+
+
+确认仿真配置文件
+echo "===== ROBOT CONFIGURATION FILES ====="
+
+ls -lh config/*robot*.yaml
+
+echo
+echo "===== M8 CONFIGURATION FILES ====="
+
+find config -type f | grep -Ei 'm8|extension|execution'
