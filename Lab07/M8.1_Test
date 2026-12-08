@@ -10,6 +10,25 @@ cd ~/group36_ws/Lab8
 make sim ROBOTS=config/extension_robots.yaml
 
 
+初始化 Terminal B
+cd ~/group36_ws/Lab8
+
+source /opt/ros/humble/setup.bash
+source .env
+source ros2_ws/install/setup.bash
+
+make localise ROBOTS=config/extension_robots.yaml
+
+检查预期日志
+两个机器人的 AMCL：
+[tb_lab8_a.amcl]: Setting pose
+[tb_lab8_b.amcl]: Setting pose
+
+希望看到：
+Managed nodes are active
+
+
+
 检查 ROS 环境
 echo "===== ROS ENVIRONMENT ====="
 
