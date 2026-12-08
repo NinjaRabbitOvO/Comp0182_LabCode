@@ -28,6 +28,16 @@ make localise ROBOTS=config/extension_robots.yaml
 Managed nodes are active
 
 
+Terminal C：启动 Nav2
+cd ~/group36_ws/Lab8
+
+source /opt/ros/humble/setup.bash
+source .env
+source ros2_ws/install/setup.bash
+
+make nav ROBOTS=config/extension_robots.yaml
+
+
 
 检查 ROS 环境
 echo "===== ROS ENVIRONMENT ====="
