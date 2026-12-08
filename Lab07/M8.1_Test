@@ -39,6 +39,24 @@ make nav ROBOTS=config/extension_robots.yaml
 
 
 
+Terminal E：
+cd ~/group36_ws/Lab8
+
+source /opt/ros/humble/setup.bash
+source .env
+source ros2_ws/install/setup.bash
+
+python3 scripts/dispatch.py --demo concurrent
+
+如果官方 Demo 成功，接下来再执行：
+python3 scripts/dispatch.py --demo waiting
+
+之后我们才运行自己的：
+python3 -m execution.test_robot_a_first_move
+
+
+
+
 检查 ROS 环境
 echo "===== ROS ENVIRONMENT ====="
 
