@@ -1,0 +1,19 @@
+开 5 个终端。A、B、C、E
+
+每个终端先运行
+cd ~/lab8-extension.X7bPrDFo
+source /opt/ros/humble/setup.bash
+source ros2_ws/install/setup.bash
+source .env
+export ROBOTS=config/extension_robots.yaml
+
+
+终端 A make sim 
+
+终端 B make localise
+
+终端 C LAB8_GOAL_TOLERANCE_M=0.03 make nav
+
+终端 D make rviz CAMERA=false
+
+
